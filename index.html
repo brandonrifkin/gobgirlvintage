@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gob Girl Vintage — Hand-picked vintage clothing &amp; accessories</title>
+  <meta name="description" content="Gob Girl Vintage: hand-picked vintage clothing and accessories. Shop the latest finds on Depop and Poshmark.">
+  <meta property="og:title" content="Gob Girl Vintage">
+  <meta property="og:description" content="Hand-picked vintage clothing & accessories. Shop on Depop and Poshmark.">
+  <meta property="og:image" content="https://gobgirlvintage.com/images/logo-color.png">
+  <meta property="og:url" content="https://gobgirlvintage.com/">
+  <meta name="theme-color" content="#FFF6F1">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces/wght-italic.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/dm-sans/index.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="#top" class="header-logo" aria-label="Gob Girl Vintage home">
+      <img src="images/logo-black.png" alt="Gob Girl Vintage">
+    </a>
+    <nav class="header-nav" aria-label="Main">
+      <a href="#finds">Finds</a>
+      <a href="#about">About</a>
+      <a href="#shop" class="nav-cta">Shop</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <img class="hero-logo" src="images/logo-color.png" alt="Gob Girl Vintage logo">
+      <p class="hero-eyebrow">Vintage clothing &amp; accessories</p>
+      <h1 class="hero-tagline">Hand-picked, one of a kind,<br><em>and ready for a second life.</em></h1>
+      <div class="hero-buttons">
+        <a class="btn btn-pink" data-link="depop" href="#" target="_blank" rel="noopener">Shop on Depop</a>
+        <a class="btn btn-outline" data-link="poshmark" href="#" target="_blank" rel="noopener">Shop on Poshmark</a>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Vintage</span><img src="images/bow.svg" alt=""><span>Thrifted</span><img src="images/bow.svg" alt=""><span>One of a kind</span><img src="images/bow.svg" alt=""><span>Shop small</span><img src="images/bow.svg" alt=""><span>Wear it again</span><img src="images/bow.svg" alt="">
+        <span>Vintage</span><img src="images/bow.svg" alt=""><span>Thrifted</span><img src="images/bow.svg" alt=""><span>One of a kind</span><img src="images/bow.svg" alt=""><span>Shop small</span><img src="images/bow.svg" alt=""><span>Wear it again</span><img src="images/bow.svg" alt="">
+      </div>
+    </div>
+
+    <!-- FEATURED FINDS -->
+    <section id="finds" class="finds">
+      <div class="section-head">
+        <img class="section-bow" src="images/bow.svg" alt="">
+        <h2>Featured Finds</h2>
+        <p>A few favorites from the rack. Tap any piece to see it in the shop.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by shop">
+        <button class="chip is-active" data-filter="all">All</button>
+        <button class="chip" data-filter="depop">Depop</button>
+        <button class="chip" data-filter="poshmark">Poshmark</button>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <div class="about-photo">
+        <div class="polaroid">
+          <div class="polaroid-img">
+            <!-- Replace this div with: <img src="images/about.jpg" alt="Katie of Gob Girl Vintage"> -->
+            <img src="images/bow.svg" alt="" class="polaroid-placeholder">
+          </div>
+          <span class="polaroid-caption">the girl behind the gob</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <h2>Hi, I'm Katie!</h2>
+        <p>Gob Girl Vintage started with a love of the hunt: thrift stores, estate sales and flea markets, looking for the pieces with a story behind them.</p>
+        <p>Every item is hand-picked, cleaned and photographed by me, then listed on Depop and Poshmark so it can find its next home. New finds drop every week.</p>
+        <a class="btn btn-black" href="#shop">Find the shops</a>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section id="shop" class="shop">
+      <div class="section-head">
+        <img class="section-bow" src="images/bow.svg" alt="">
+        <h2>Where to Shop</h2>
+        <p>Everything is available on these two shops.</p>
+      </div>
+      <div class="shop-cards">
+        <a class="shop-card shop-depop" data-link="depop" href="#" target="_blank" rel="noopener">
+          <span class="shop-name">Depop</span>
+          <span class="shop-desc">The full collection, new drops first</span>
+          <span class="shop-arrow">Visit shop &rarr;</span>
+        </a>
+        <a class="shop-card shop-posh" data-link="poshmark" href="#" target="_blank" rel="noopener">
+          <span class="shop-name">Poshmark</span>
+          <span class="shop-desc">Browse the closet and make an offer</span>
+          <span class="shop-arrow">Visit closet &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <img class="footer-logo" src="images/logo-white.png" alt="Gob Girl Vintage">
+    <nav class="footer-links" aria-label="Footer">
+      <a data-link="depop" href="#" target="_blank" rel="noopener">Depop</a>
+      <a data-link="poshmark" href="#" target="_blank" rel="noopener">Poshmark</a>
+      <a data-link="instagram" href="#" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <p class="footer-copy">&copy; <span id="year">2026</span> Gob Girl Vintage</p>
+  </footer>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
