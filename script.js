@@ -23,7 +23,8 @@
     var platform = (item.platform || "").toLowerCase();
     var shop = names[platform] || "the shop";
     var media = item.image
-      ? '<img class="photo" src="' + esc(item.image) + '" alt="' + esc(item.title) + '" loading="lazy">'
+      ? '<img class="photo" src="' + esc(item.image) + '" alt="' + esc(item.title) + '" loading="lazy" ' +
+        'onerror="this.outerHTML=\'<div class=&quot;card-placeholder&quot; style=&quot;aspect-ratio:4 / 5&quot;><img src=&quot;images/bow.svg&quot; alt=&quot;&quot;></div>\'">'
       : '<div class="card-placeholder" style="aspect-ratio:' + ratios[i % ratios.length] + '"><img src="images/bow.svg" alt=""></div>';
     return (
       '<a class="card" data-platform="' + esc(platform) + '" href="' + esc(item.url) + '" target="_blank" rel="noopener">' +
