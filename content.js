@@ -1,77 +1,55 @@
-/* =========================================================
-   GOB GIRL VINTAGE — SITE CONTENT
-   This is the only file you need to edit to update the site.
-   ========================================================= */
+(function () {
+  var links = window.GGV_LINKS || {};
+  var finds = window.GGV_FINDS || [];
+  var names = { depop: "Depop", poshmark: "Poshmark" };
 
-/* 1) Shop links — replace with the real shop URLs */
-window.GGV_LINKS = {
-  depop: "https://www.depop.com/YOUR-DEPOP-USERNAME/",
-  poshmark: "https://poshmark.com/closet/YOUR-POSHMARK-USERNAME",
-  instagram: "" // optional — leave "" to hide
-};
+  // Shop links
+  document.querySelectorAll("[data-link]").forEach(function (a) {
+    var url = links[a.getAttribute("data-link")];
+    if (url) a.href = url; else a.style.display = "none";
+  });
 
-/* 2) Featured Finds gallery
-   To add a piece:
-     • Upload a photo to the  images/finds/  folder
-     • Copy one of the { ... } blocks below and fill it in
-     • platform is either "depop" or "poshmark"
-     • image is optional — leave it "" to show a pink placeholder
-   Order here = order on the site (newest at the top looks best). */
-window.GGV_FINDS = [
-  {
-    title: "70s Floral Prairie Dress",
-    price: "$48",
-    platform: "depop",
-    url: "https://www.depop.com/",
-    image: ""
-  },
-  {
-    title: "Y2K Baby Tee",
-    price: "$22",
-    platform: "poshmark",
-    url: "https://poshmark.com/",
-    image: ""
-  },
-  {
-    title: "Leather Shoulder Bag",
-    price: "$35",
-    platform: "depop",
-    url: "https://www.depop.com/",
-    image: ""
-  },
-  {
-    title: "Cropped Cardigan",
-    price: "$28",
-    platform: "poshmark",
-    url: "https://poshmark.com/",
-    image: ""
-  },
-  {
-    title: "High-Waist Mom Jeans",
-    price: "$40",
-    platform: "depop",
-    url: "https://www.depop.com/",
-    image: ""
-  },
-  {
-    title: "Silk Scarf",
-    price: "$18",
-    platform: "poshmark",
-    url: "https://poshmark.com/",
-    image: ""
-  },
-  {
-    title: "Suede Fringe Jacket",
-    price: "$65",
-    platform: "depop",
-    url: "https://www.depop.com/",
-    image: ""
-  },
-  {
-    title: "Beaded Necklace Set",
-    price: "$15",
-    platform: "poshmark",
-    url: "https://poshmark.com/",
-    image: ""
+  // Gallery
+  var gallery = document.getElementById("gallery");
+  var ratios = ["4 / 5", "1 / 1", "3 / 4", "4 / 5", "2 / 3", "1 / 1", "3 / 4", "5 / 6"];
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
   }
-];
+
+  gallery.innerHTML = finds.map(function (item, i) {
+    var platform = (item.platform || "").toLowerCase();
+    var shop = names[platform] || "the shop";
+    var media = item.image
+      ? '<img class="photo" src="' + esc(item.image) + '" alt="' + esc(item.title) + '" loading="lazy" ' +
+        'onerror="this.outerHTML=\'<div class=&quot;card-placeholder&quot; style=&quot;aspect-ratio:4 / 5&quot;><img src=&quot;images/bow.svg&quot; alt=&quot;&quot;></div>\'">'
+      : '<div class="card-placeholder" style="aspect-ratio:' + ratios[i % ratios.length] + '"><img src="images/bow.svg" alt=""></div>';
+    return (
+      '<a class="card" data-platform="' + esc(platform) + '" href="' + esc(item.url) + '" target="_blank" rel="noopener">' +
+        '<div class="card-media">' + media +
+          (names[platform] ? '<span class="badge">' + shop + "</span>" : "") +
+        "</div>" +
+        '<div class="card-body"><span class="card-title">' + esc(item.title) + "</span>" +
+          (item.price ? '<span class="card-price">' + esc(item.price) + "</span>" : "") +
+        "</div>" +
+        '<span class="card-cta">Shop on ' + shop + " &rarr;</span>" +
+      "</a>"
+    );
+  }).join("");
+
+  // Filters
+  var chips = document.querySelectorAll(".chip");
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var f = chip.getAttribute("data-filter");
+      chips.forEach(function (c) { c.classList.toggle("is-active", c === chip); });
+      gallery.querySelectorAll(".card").forEach(function (card) {
+        card.classList.toggle("is-hidden", f !== "all" && card.getAttribute("data-platform") !== f);
+      });
+    });
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
